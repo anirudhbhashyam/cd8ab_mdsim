@@ -1,4 +1,3 @@
-; aBeta NpT production simulation
 ; CHARMM36 or CHARMM37m force fields
 ; ##############################################################################################################
 ; Run parameters
@@ -51,14 +50,14 @@ fourierspacing		= 0.16			; grid spacing for FFT
 ; ##############################################################################################################
 ; Temperature coupling is on
 ; ##############################################################################################################
-tcoupl			= V-rescale	             ; modified Berendsen thermostat
+tcoupl			= nose-hoover            ; Nose-Hoover correct ensemble added degree of freedom.
 tc-grps			= Protein Non-Protein    ; two coupling groups 
 tau_t		  	= 2	      0.5            ; time constant, in ps
 ref_t		  	= 310     310            ; reference temperature, one for each group, in K
 ; ##############################################################################################################
 ; Pressure coupling is on
 ; ##############################################################################################################
-pcoupl                  = C-rescale     ; berendsen
+pcoupl                  = Parrinello-Rahman
 pcoupltype              = isotropic
 tau_p                   = 10.0    		; Time constant (ps)
 compressibility         = 4.5e-5 		; Isothermal compressibility (1/bar)
