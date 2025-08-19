@@ -1,1 +1,1 @@
-# Influenza HA trimer complex simulation
+# COL6A3 peptide-MHC complex water simulation
