@@ -7,7 +7,8 @@ export GMX_GPU_PME_PP_COMMS=true
 export GMX_FORCE_UPDATE_DEFAULT_GPU=true
 
 PDB_FILEPATH=col6a3_pmhc_hlaa0201.pdb
-GPU_OPTIONS='-ntomp 2 -nstlist 400 -nb gpu -bonded gpu -pme gpu -update gpu -npme 1 -gpu_id 01'
+GPU_OPTIONS='-ntomp 2 -nstlist 400 -nb gpu -bonded gpu -pme gpu -npme 1 -gpu_id 0'
+# Cannot do update on the GPU because of Nose-Hoover 'update gpu'
 
 rm -f *.itp *.gro \#*\# *.log *.tpr o.pdb *out.mdp *.top *.edr *.trr
 
@@ -29,7 +30,7 @@ mpirun -np 2 gmx_mpi mdrun -v -s em.tpr -g em.log -e em.edr -c em.gro -o em.trr 
 
 # Temperature equilibriation
 gmx_mpi grompp -f nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr -po nvtout.mdp -maxwarn 1
-mpirun -np 2 gmx_mpi mdrun -v -s nvt.tpr -o nvt.trr -x nvt.xtc -cpo nvt.cpt -e nvt.edr -g nvt.log -c nvt.gro -ntomp 2 -nstlist 400 -nb gpu -bonded gpu -pme gpu -npme 1 -gpu_id 01
+mpirun -np 2 gmx_mpi mdrun -v -s nvt.tpr -o nvt.trr -x nvt.xtc -cpo nvt.cpt -e nvt.edr -g nvt.log -c nvt.gro ${GPU_OPTIONS}
 
 # Pressure equilibriation
 gmx_mpi grompp -f npt.mdp -c nvt.gro -r nvt.gro -p topol.top -o npt.tpr -po nptout.mdp -maxwarn 1
