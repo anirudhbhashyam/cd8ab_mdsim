@@ -2,10 +2,10 @@
 ; ##############################################################################################################
 ; Run parameters
 ; ##############################################################################################################
-integrator 		= md		  	; leap-frog integrator
+integrator 		= md-vv		  	; Velocity-verlet integrator
 tinit      		= 0      		; Start time and timestep in ps 
-nsteps    		= 50000000		; 2 * 50000000 = 100 ns
-dt		     	= 0.002			; 2 fs
+dt		     	= 0.002			; 0.002 ps timestep
+nsteps    		= 250000000     ; total time: dt * nsteps = 0.002 * 250000000 ps = 500000 ps = 500 ns 
 comm-mode  		= Linear 		; remove translational motion of COM
 nstcomm    		= 100    		; remove every 100 steps
 ; ##############################################################################################################
@@ -70,4 +70,4 @@ pbc			= xyz		    	        ; 3-D PBC
 ; Velocity generation
 ; ##############################################################################################################
 continuation    = yes                   ; restarting after npt
-gen_vel			= no
+gen_vel	        = no

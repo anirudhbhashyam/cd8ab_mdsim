@@ -6,7 +6,7 @@ define          = -DPOSRES  ; include posre.itp in topol.top, used for position 
 ; ##############################################################################################################
 ; Run parameters
 ; ##############################################################################################################
-integrator 		= md		; leap-frog integrator
+integrator 		= md-vv		; Velocity verlet integrator
 nsteps		 	= 100000	; 2 * 100000 = 250 ps
 dt		     	= 0.002		; 2 fs
 comm-mode  		= Linear	; remove translational motion of COM
@@ -14,8 +14,8 @@ nstcomm    		= 100     	; remove every 100 steps
 ; ##############################################################################################################
 ; Output control
 ; ##############################################################################################################
-nstenergy		        = 500 		; save energies every 1.0 ps
-nstlog			        = 500 		; update log file every 1.0 ps
+nstenergy		        = 500       ; save energies every 1.0 ps
+nstlog			        = 500       ; update log file every 1.0 ps
 nstxout                 = 0         ; save coordinates every 1.0 ps
 nstvout                 = 0         ; save velocities every 1.0 ps
 nstxout-compressed      = 5000      ; save compressed coordinates every 1.0 ps
@@ -23,10 +23,10 @@ compressed-x-grps       = Protein   ; save protein only
 ; ##############################################################################################################
 ; Bond constraints
 ; ##############################################################################################################
-constraint_algorithm    = lincs	  	; holonomic constraints 
-constraints	            = h-bonds	; only hydrogen bonds constrained
-lincs_iter	            = 1		    ; accuracy of LINCS
-lincs_order	            = 4		    ; also related to accuracy
+constraint_algorithm    = lincs	  	    ; holonomic constraints 
+constraints	            = h-bonds	    ; only hydrogen bonds constrained
+lincs_iter	            = 1		        ; accuracy of LINCS
+lincs_order	            = 4		        ; also related to accuracy
 ; ##############################################################################################################
 ; Non-bonded constraints
 ; ##############################################################################################################
@@ -54,7 +54,7 @@ fourierspacing		= 0.16		; grid spacing for FFT
 ; ##############################################################################################################
 tcoupl			= nose-hoover               ; Nose-Hoover correct ensemble added degree of freedom.
 tc-grps			= Protein Non-protein	    ; two coupling groups 
-tau_t		  	= 0.5	  0.1             	; time constant, in ps
+tau_t		  	= 0.5	  0.1               ; time constant, in ps
 ref_t		  	= 310     310               ; reference temperature, one for each group, in K
 ; ##############################################################################################################
 ; Pressure coupling is off
@@ -71,10 +71,3 @@ continuation  		= no		; first dynamics run
 gen_vel		    	= no		; assign velocities from Maxwell distribution
 gen_temp	    	= 328		; temperature for Maxwell distribution
 gen_seed	    	= -1		; generate a random seed
-; ##############################################################################################################
-; Simulated annealing to heat system from 50 to 310 K
-; ##############################################################################################################
-annealing         	=  single     single 
-annealing_npoints 	=  3          3     
-annealing_time    	=  0 10 210   0 10 210
-annealing_temp    	= 50 50 310  50 50 310

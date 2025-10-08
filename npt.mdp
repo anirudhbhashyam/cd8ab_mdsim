@@ -4,7 +4,7 @@ define          =   -DUSE_MODIFIED_TIP3P_EPS ; position restrain the protein
 ; ##############################################################################################################
 ; Run parameters
 ; ##############################################################################################################
-integrator 		= md		  	; leap-frog integrator
+integrator 		= md-vv		  	; 
 tinit      		= 0      		; Start time and timestep in ps 
 nsteps		 	= 250000		; 2 * 250000 = 500 ps
 dt		     	= 0.002			; 2 fs
@@ -23,9 +23,9 @@ compressed-x-grps         = Protein     ; save protien only
 ; Bond constraints
 ; ##############################################################################################################
 constraint_algorithm    = lincs   		; holonomic constraints 
-constraints	            = h-bonds		; only hydrogen bonds constrained
-lincs_iter	            = 1		   	; accuracy of LINCS
-lincs_order	            = 4		   	; also related to accuracy
+constraints	        = h-bonds		; only hydrogen bonds constrained
+lincs_iter	        = 1		   	; accuracy of LINCS
+lincs_order	        = 4		   	; also related to accuracy
 ; ##############################################################################################################
 ; Neighbour searching
 ; ##############################################################################################################
@@ -72,4 +72,4 @@ pbc			= xyz		    	; 3-D PBC
 ; Velocity generation
 ; ##############################################################################################################
 continuation    = yes
-gen_vel			= no
+gen_vel         = no
